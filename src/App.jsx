@@ -5,6 +5,9 @@ import Home from "./pages/Home";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
 import Contact from "./pages/Contact";
+import Reviews from "./pages/Reviews";
+import Chatbot from "./components/Chatbot";
+import Story from "./pages/Story";
 
 export default function App() {
   return (
@@ -14,11 +17,15 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/menu" element={<Products />} />
           <Route path="/products/:id" element={<ProductDetail />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/reviews" element={<Reviews />} />
+          <Route path="/story" element={<Story />} />
         </Routes>
       </main>
       <Footer />
+      <Chatbot />
     </div>
   );
 }

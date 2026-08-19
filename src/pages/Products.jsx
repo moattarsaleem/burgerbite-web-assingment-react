@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 import { products } from "../data/products";
+import PageReveal from "../components/PageReveal";
 
 export default function Products() {
   const [query, setQuery] = useState("");
@@ -18,14 +19,15 @@ export default function Products() {
   }, [query, category]);
 
   return (
-    <section className="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
-      <div className="rounded-[2rem] bg-gradient-to-r from-orange-500 to-amber-400 p-7 text-white sm:p-10">
+    <PageReveal>
+      <section className="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
+      <div className="reveal-item hidden rounded-[2rem] bg-gradient-to-r from-orange-500 to-amber-400 p-7 text-white sm:block sm:p-10">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-100">BurgerBite menu</p>
         <h1 className="mt-2 text-4xl font-black sm:text-5xl">Choose your craving.</h1>
         <p className="mt-3 max-w-2xl text-orange-50">Click any product card to open its full product detail page.</p>
       </div>
 
-      <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mt-0 flex flex-col gap-4 lg:mt-8 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative w-full lg:max-w-sm">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" size={19} />
           <input
@@ -57,7 +59,7 @@ export default function Products() {
       </div>
 
       <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((product) => <ProductCard key={product.id} product={product} />)}
+        {filtered.map((product) => <div className="reveal-item" key={product.id}><ProductCard product={product} /></div>)}
       </div>
 
       {filtered.length === 0 && (
@@ -66,6 +68,7 @@ export default function Products() {
           <p className="mt-1 text-sm text-stone-500">Try another search or category.</p>
         </div>
       )}
-    </section>
+      </section>
+    </PageReveal>
   );
 }

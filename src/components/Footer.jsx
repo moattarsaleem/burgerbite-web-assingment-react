@@ -21,7 +21,9 @@ export default function Footer() {
           <h3 className="font-bold text-white">Quick Links</h3>
           <div className="mt-4 flex flex-col gap-3 text-sm">
             <Link to="/" className="hover:text-orange-400">Home</Link>
-            <Link to="/products" className="hover:text-orange-400">Products</Link>
+            <Link to="/menu" className="hover:text-orange-400">Menu</Link>
+            <Link to="/story" className="hover:text-orange-400">Our Story</Link>
+            <Link to="/reviews" className="hover:text-orange-400">Reviews</Link>
             <Link to="/contact" className="hover:text-orange-400">Contact</Link>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import { ShoppingBag, Menu, X, Flame } from "lucide-react";
+import { ShoppingBag, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 const navClass = ({ isActive }) =>
@@ -22,7 +22,9 @@ export default function Navbar() {
 
         <nav className="hidden items-center gap-8 md:flex">
           <NavLink to="/" className={navClass}>Home</NavLink>
-          <NavLink to="/products" className={navClass}>Products</NavLink>
+          <NavLink to="/menu" className={navClass}>Menu</NavLink>
+          <NavLink to="/story" className={navClass}>Our Story</NavLink>
+          <NavLink to="/reviews" className={navClass}>Reviews</NavLink>
           <NavLink to="/contact" className={navClass}>Contact</NavLink>
         </nav>
 
@@ -49,7 +51,9 @@ export default function Navbar() {
         <div className="border-t border-orange-100 bg-white px-5 py-5 md:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-4">
             <NavLink to="/" className={navClass} onClick={() => setOpen(false)}>Home</NavLink>
-            <NavLink to="/products" className={navClass} onClick={() => setOpen(false)}>Products</NavLink>
+            <NavLink to="/menu" className={navClass} onClick={() => setOpen(false)}>Menu</NavLink>
+            <NavLink to="/story" className={navClass} onClick={() => setOpen(false)}>Our Story</NavLink>
+            <NavLink to="/reviews" className={navClass} onClick={() => setOpen(false)}>Reviews</NavLink>
             <NavLink to="/contact" className={navClass} onClick={() => setOpen(false)}>Contact</NavLink>
           </div>
         </div>
